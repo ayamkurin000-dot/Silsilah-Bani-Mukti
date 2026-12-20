@@ -12351,6 +12351,7 @@ window.addEventListener('load',()=>setTimeout(()=>{ if(!currentRoot) currentRoot
 #wtnRes .rk{font-size:10.5px;font-weight:800;letter-spacing:2.4px;text-transform:uppercase;opacity:.72;text-shadow:1px 1px 0 rgba(255,255,255,.2)}
 #wtnRes .rb{margin:5px 0 4px;font-size:27px;line-height:1.15;font-weight:800;letter-spacing:.5px;text-shadow:1px 1px 0 rgba(255,255,255,.22),-.5px -.5px 0 rgba(0,0,0,.2);word-break:break-word}
 #wtnRes .rd{font-size:14px;font-weight:700;letter-spacing:.4px;opacity:.85}
+#wtnRes .rd2{text-wrap:balance;margin:8px 10px 0;padding-top:7px;border-top:1px dashed rgba(24,36,15,.38);font-size:13px;font-weight:800;line-height:1.3;letter-spacing:.2px;text-shadow:1px 1px 0 rgba(255,255,255,.2)}
 #wtnSl{position:absolute;z-index:3;right:-8px;top:-20px;width:42px;height:42px;display:flex;align-items:center;justify-content:center;border-radius:50%;cursor:pointer;text-decoration:none;-webkit-tap-highlight-color:transparent;transition:transform .15s ease;
   color:#fff;
   background:radial-gradient(circle at 35% 28%,var(--sl,#c25580) 0%,var(--sd,#8a2f55) 100%);
@@ -12362,8 +12363,8 @@ window.addEventListener('load',()=>setTimeout(()=>{ if(!currentRoot) currentRoot
 #wtnSl::before{content:'';position:absolute;left:22%;right:22%;top:5px;height:30%;border-radius:999px;background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,0))}
 #wtnRes.err .lcdIn{padding:15px 10px}
 #wtnRes.err .rb{font-size:14px;color:#6e160c;margin:0;opacity:.95}
-#wtnRes.err .rk,#wtnRes.err .rd,#wtnRes.err #wtnSl{display:none}
-@media (max-width:420px){#wtnBody{padding:36px 22px 28px}#wtnHd{padding:0 30px}#wtnRes .rb{font-size:22px}#wtnX{right:22px}}
+#wtnRes.err .rk,#wtnRes.err .rd,#wtnRes.err .rd2,#wtnRes.err #wtnSl{display:none}
+@media (max-width:420px){#wtnRes .rd2{font-size:12px;margin:8px 2px 0}#wtnBody{padding:36px 22px 28px}#wtnHd{padding:0 30px}#wtnRes .rb{font-size:22px}#wtnX{right:22px}}
 </style>
 
 <button type="button" id="wtnFab" aria-label="Cari hari dan pasaran Jawa dari tanggal lahir" title="Pasaran hari Jawa">
@@ -12412,7 +12413,7 @@ window.addEventListener('load',()=>setTimeout(()=>{ if(!currentRoot) currentRoot
         </div>
         <div id="wtnRes" aria-live="polite">
           <a id="wtnSl" href="https://ayamkurin000-dot.github.io/alquran4all/" target="_blank" rel="noopener noreferrer" aria-label="Buka Al-Qur'an 4 All" title="Al-Qur'an 4 All"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 21.2l-1.45-1.32C5.4 15.2 2 12.1 2 8.3 2 5.2 4.4 2.8 7.5 2.8c1.74 0 3.41.81 4.5 2.09C13.09 3.61 14.76 2.8 16.5 2.8 19.6 2.8 22 5.2 22 8.3c0 3.8-3.4 6.9-8.55 11.58L12 21.2z"/></svg></a>
-          <div class="lcdIn"><div class="rk">Hari lahir</div><div class="rb" id="wtnRb">-</div><div class="rd" id="wtnRd"></div></div>
+          <div class="lcdIn"><div class="rk">Hari lahir</div><div class="rb" id="wtnRb">-</div><div class="rd" id="wtnRd"></div><div class="rd2" id="wtnRh"></div></div>
         </div>
       </div>
     </div>
@@ -12427,13 +12428,34 @@ window.addEventListener('load',()=>setTimeout(()=>{ if(!currentRoot) currentRoot
       BLN=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'],
       YMIN=1600, YMAX=2200;
   function $(i){return document.getElementById(i)}
-  var fab=$('wtnFab'), bd=$('wtnBd'), sd=$('wtnD'), sm=$('wtnM'), iy=$('wtnY'), res=$('wtnRes'), rb=$('wtnRb'), rd=$('wtnRd');
+  var rh=$('wtnRh'), fab=$('wtnFab'), bd=$('wtnBd'), sd=$('wtnD'), sm=$('wtnM'), iy=$('wtnY'), res=$('wtnRes'), rb=$('wtnRb'), rd=$('wtnRd');
   if(!fab||!bd)return;
   /* pasaran Jawa: siklus 5 hari; acuan 1 Jan 1970 = Kamis Wage (17 Agu 1945 = Jumat Legi) */
   function weton(y,m,d){
     var t=new Date(0); t.setUTCFullYear(y,m,d); t.setUTCHours(0,0,0,0);
     var n=Math.round(t.getTime()/86400000), p=(((n+3)%5)+5)%5;
     return {hari:HARI[t.getUTCDay()], pasaran:PSR[p], idx:p};
+  }
+  /* tanggal Hijriah: acuan Umm al-Qura (paling dekat dengan Kalender Hijriah Indonesia Kemenag); cadangan: hitungan tabular */
+  var HJ=['Muharram','Safar','Rabiul Awal','Rabiul Akhir','Jumadil Awal','Jumadil Akhir','Rajab',"Sya'ban",'Ramadhan','Syawal',"Dzulqa'dah",'Dzulhijjah'],
+      JW=['Sura','Sapar','Mulud','Bakda Mulud','Jumadilawal','Jumadilakhir','Rejeb','Ruwah','Pasa','Sawal','Sela','Besar'],
+      fmtU=null;
+  try{var fu=new Intl.DateTimeFormat('en-u-ca-islamic-umalqura-nu-latn',{timeZone:'UTC',day:'numeric',month:'numeric',year:'numeric'});
+      if(/umalqura/.test(fu.resolvedOptions().calendar))fmtU=fu}catch(e){}
+  function tabular(n){
+    var EP=1948439.5, jd=Math.floor(n+2440587.5)+.5;
+    function ij(y,m,d){return d+Math.ceil(29.5*(m-1))+(y-1)*354+Math.floor((3+11*y)/30)+EP-1}
+    var yy=Math.floor((30*(jd-EP)+10646)/10631), mm=Math.min(12,Math.ceil((jd-(29+ij(yy,1,1)))/29.5)+1);
+    return {d:Math.floor(jd-ij(yy,mm,1))+1,m:mm-1,y:yy};
+  }
+  function hijri(y,m,d){
+    var t=new Date(0); t.setUTCFullYear(y,m,d); t.setUTCHours(0,0,0,0);
+    if(fmtU){
+      try{var o={}; fmtU.formatToParts(t).forEach(function(x){o[x.type]=x.value});
+        var r={d:parseInt(o.day,10),m:parseInt(o.month,10)-1,y:parseInt(o.year,10)};
+        if(r.d>0&&r.m>=0&&r.m<12&&r.y>0)return r}catch(e){}
+    }
+    return tabular(Math.round(t.getTime()/86400000));
   }
   function rgb(h){return [1,3,5].map(function(i){return parseInt(h.substr(i,2),16)})}
   function hex(a){return '#'+a.map(function(v){v=Math.max(0,Math.min(255,Math.round(v)));return (v<16?'0':'')+v.toString(16)}).join('')}
@@ -12458,6 +12480,7 @@ window.addEventListener('load',()=>setTimeout(()=>{ if(!currentRoot) currentRoot
     var w=weton(y,m,d), c=WARNA[w.idx];
     res.className=''; res.style.setProperty('--sl',terang(c,.3)); res.style.setProperty('--sd',gelap(c,.9));
     rb.textContent=w.hari+' '+w.pasaran; rd.textContent=d+' '+BLN[m]+' '+y;
+    var h=hijri(y,m,d); rh.textContent=h.d+' '+HJ[h.m]+' / '+JW[h.m]+' '+h.y+'\u00a0H';
   }
   function pakaiHariIni(){
     var n=new Date(); iy.value=n.getFullYear(); sm.value=String(n.getMonth());
