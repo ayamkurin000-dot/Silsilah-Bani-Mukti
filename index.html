@@ -12301,7 +12301,10 @@ window.addEventListener('load',()=>setTimeout(()=>{ if(!currentRoot) currentRoot
 #wtnHd{text-align:center;margin-bottom:16px;padding:0 34px}
 #wtnHd b{display:block;font-size:16px;font-weight:800;letter-spacing:2.2px;color:#e3e7ee;text-shadow:0 -1px 0 rgba(0,0,0,.95),0 1px 0 rgba(255,255,255,.18)}
 #wtnHd small{display:block;margin-top:3px;font-size:11.5px;color:#9aa4b2;text-shadow:0 -1px 0 rgba(0,0,0,.9)}
-#wtnHd .dv{margin-top:3px;font-size:12px;letter-spacing:6px;color:#6f7a89}
+#wtnHd .dv{display:flex;align-items:center;justify-content:center;gap:7px;margin-top:8px;height:14px}
+#wtnHd .dv::before,#wtnHd .dv::after{content:'';flex:0 0 44px;height:3px;border-radius:999px;background:linear-gradient(180deg,#040506,#2b2e34);box-shadow:0 1px 0 rgba(255,255,255,.14),inset 0 1px 1px rgba(0,0,0,.9)}
+#wtnHd .dv i{display:block;width:9px;height:9px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#eef1f5 0%,#8b919b 42%,#1a1c20 100%);box-shadow:0 1px 2px rgba(0,0,0,.85),0 0 0 1px #050607}
+#wtnHd .dv i.tg{width:12px;height:12px;background:radial-gradient(circle at 35% 30%,#dbe7c4 0%,#97a781 45%,#2f3d20 100%)}
 #wtnX{position:absolute;right:26px;top:40px;width:32px;height:32px;border-radius:50%;border:1.5px solid #050607;padding:0;cursor:pointer;
   background:radial-gradient(circle at 35% 28%,#9aa0a9 0%,#4a4e56 48%,#1a1c20 100%);color:#eef1f5;font-size:19px;line-height:1;font-family:Arial,sans-serif;
   box-shadow:0 2px 3px rgba(0,0,0,.75),0 0 0 2px #2a2d33,inset 0 1px 0 rgba(255,255,255,.5),inset 0 -2px 3px rgba(0,0,0,.6);text-shadow:0 -1px 0 rgba(0,0,0,.8)}
@@ -12397,7 +12400,7 @@ window.addEventListener('load',()=>setTimeout(()=>{ if(!currentRoot) currentRoot
       <svg class="kr k4" aria-hidden="true"><use href="#wtnKr"/></svg>
       <div id="wtnBody">
         <button type="button" id="wtnX" aria-label="Tutup">&times;</button>
-        <div id="wtnHd"><b id="wtnT">PASARAN HARI JAWA</b><small>Weton dari tanggal lahir</small><div class="dv">&mdash; &#10086; &mdash;</div></div>
+        <div id="wtnHd"><b id="wtnT">PASARAN HARI JAWA</b><small>Weton dari tanggal lahir</small><div class="dv" aria-hidden="true"><i></i><i class="tg"></i><i></i></div></div>
         <div class="wg">
           <div><label for="wtnD">Tanggal</label><div class="lcd sel"><select id="wtnD"></select></div></div>
           <div><label for="wtnM">Bulan</label><div class="lcd sel"><select id="wtnM"></select></div></div>
