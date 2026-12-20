@@ -12264,5 +12264,118 @@ window.addEventListener('load',()=>setTimeout(()=>{ if(!currentRoot) currentRoot
     requestAnimationFrame(frame);
 })();
 </script>
+
+<!-- ===== TOMBOL MENGAMBANG: CARI HARI & PASARAN JAWA (WETON) DARI TANGGAL LAHIR ===== -->
+<style>
+#wtnFab{position:fixed;right:14px;bottom:48px;z-index:9990;width:54px;height:54px;border-radius:50%;border:2px solid #fff;padding:0;cursor:pointer;
+  background:linear-gradient(135deg,#22c55e 0%,#047857 100%);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+  box-shadow:0 8px 20px rgba(4,120,87,.35),0 3px 8px rgba(0,0,0,.15);font-family:'Segoe UI',sans-serif;transition:transform .2s ease,box-shadow .2s ease;-webkit-tap-highlight-color:transparent}
+#wtnFab:hover{transform:translateY(-2px) scale(1.06);box-shadow:0 12px 26px rgba(4,120,87,.42),0 5px 12px rgba(0,0,0,.18)}
+#wtnFab:active{transform:scale(.95)}
+#wtnFab:focus-visible{outline:3px solid #fde68a;outline-offset:2px}
+#wtnFab .wi{font-size:21px;line-height:1}
+#wtnFab .wl{font-size:8px;font-weight:800;letter-spacing:.4px;line-height:1;text-transform:uppercase}
+#wtnFab::after{content:'';position:absolute;inset:-2px;border-radius:50%;border:2px solid #22c55e;opacity:0;animation:wtnRing 3.2s ease-out infinite;pointer-events:none}
+@keyframes wtnRing{0%{transform:scale(1);opacity:.55}70%,100%{transform:scale(1.55);opacity:0}}
+@media (prefers-reduced-motion:reduce){#wtnFab::after{animation:none}#wtnFab,#wtnFab:hover{transition:none}}
+@media (max-width:640px){#wtnFab{right:8px;bottom:46px;width:50px;height:50px}#wtnFab .wi{font-size:19px}}
+#wtnBd{position:fixed;inset:0;z-index:20010;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(15,23,42,.55);font-family:'Segoe UI',sans-serif}
+#wtnBd.open{display:flex}
+#wtnCard{width:min(100%,360px);max-height:92vh;overflow:auto;background:#fefcf6;border:1.5px solid #d8c9a8;border-radius:20px;padding:18px 18px 16px;
+  box-shadow:0 16px 40px rgba(90,70,40,.28),0 4px 12px rgba(0,0,0,.1);color:#3d4a3a;animation:wtnIn .22s ease-out}
+@keyframes wtnIn{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){#wtnCard{animation:none}}
+#wtnCard .wh{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:14px}
+#wtnCard h3{margin:0;font-size:17px;color:#065f46;font-weight:800}
+#wtnCard .ws{display:block;margin-top:2px;font-size:12px;color:#7a6f55}
+#wtnX{flex:none;width:32px;height:32px;border-radius:50%;border:1px solid #d8c9a8;background:#fff;color:#7a6f55;font-size:20px;line-height:1;cursor:pointer;padding:0}
+#wtnX:hover{background:#f5efe0}
+#wtnCard .wg{display:grid;grid-template-columns:.8fr 1.4fr 1fr;gap:8px}
+#wtnCard label{display:block;font-size:10px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;color:#7a6f55;margin-bottom:4px}
+#wtnCard select,#wtnCard input{width:100%;box-sizing:border-box;height:42px;padding:0 8px;border:1.5px solid #d8c9a8;border-radius:11px;background:#fff;color:#2b3a2e;font-size:16px;font-family:inherit;font-weight:600}
+#wtnCard select:focus,#wtnCard input:focus{outline:none;border-color:#16a34a;box-shadow:0 0 0 3px rgba(22,163,74,.2)}
+#wtnRes{margin-top:14px;padding:16px 12px;border-radius:16px;text-align:center;background:linear-gradient(135deg,#ecfdf5 0%,#d1fae5 100%);border:1.5px solid #6ee7b7}
+#wtnRes .rk{font-size:11px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:#047857}
+#wtnRes .rb{margin:4px 0 2px;font-size:30px;line-height:1.15;font-weight:800;color:#065f46;word-break:break-word}
+#wtnRes .rd{font-size:13px;color:#3d4a3a}
+#wtnRes.err{background:#fef2f2;border-color:#fca5a5}
+#wtnRes.err .rb{font-size:15px;color:#b91c1c;margin:0}
+#wtnRes.err .rk,#wtnRes.err .rd{display:none}
+#wtnNow{margin:12px auto 0;display:block;border:none;background:none;color:#047857;font-size:12px;font-weight:700;cursor:pointer;text-decoration:underline;padding:4px 8px}
+</style>
+
+<button type="button" id="wtnFab" aria-label="Cari hari dan pasaran Jawa dari tanggal lahir" title="Cari pasaran Jawa"><span class="wi" aria-hidden="true">🗓️</span><span class="wl">Pasaran</span></button>
+
+<div id="wtnBd" role="dialog" aria-modal="true" aria-labelledby="wtnT">
+  <div id="wtnCard">
+    <div class="wh">
+      <div><h3 id="wtnT">Cari Pasaran Jawa</h3><span class="ws">Hari &amp; pasaran dari tanggal lahir</span></div>
+      <button type="button" id="wtnX" aria-label="Tutup">&times;</button>
+    </div>
+    <div class="wg">
+      <div><label for="wtnD">Tanggal</label><select id="wtnD"></select></div>
+      <div><label for="wtnM">Bulan</label><select id="wtnM"></select></div>
+      <div><label for="wtnY">Tahun</label><input id="wtnY" type="number" inputmode="numeric" min="1600" max="2200" placeholder="1990"></div>
+    </div>
+    <div id="wtnRes" aria-live="polite"><div class="rk">Hari lahir</div><div class="rb" id="wtnRb">-</div><div class="rd" id="wtnRd"></div></div>
+    <button type="button" id="wtnNow">Pakai tanggal hari ini</button>
+  </div>
+</div>
+<script>
+(function(){
+  var HARI=['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'],
+      PSR=['Legi','Pahing','Pon','Wage','Kliwon'],
+      BLN=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'],
+      YMIN=1600, YMAX=2200;
+  function $(i){return document.getElementById(i)}
+  var fab=$('wtnFab'), bd=$('wtnBd'), sd=$('wtnD'), sm=$('wtnM'), iy=$('wtnY'), res=$('wtnRes'), rb=$('wtnRb'), rd=$('wtnRd');
+  if(!fab||!bd)return;
+  /* pasaran Jawa: siklus 5 hari; acuan 1 Jan 1970 = Kamis Wage (17 Agu 1945 = Jumat Legi) */
+  function weton(y,m,d){
+    var t=new Date(0); t.setUTCFullYear(y,m,d); t.setUTCHours(0,0,0,0);
+    var n=Math.round(t.getTime()/86400000);
+    return {hari:HARI[t.getUTCDay()], pasaran:PSR[(((n+3)%5)+5)%5]};
+  }
+  function hariDlmBulan(y,m){return new Date(Date.UTC(y,m+1,0)).getUTCDate()}
+  function isiBulan(){sm.innerHTML=BLN.map(function(b,i){return '<option value="'+i+'">'+b+'</option>'}).join('')}
+  function isiHari(maks,pilih){
+    var h='',i; for(i=1;i<=maks;i++)h+='<option value="'+i+'">'+i+'</option>';
+    sd.innerHTML=h; sd.value=String(Math.min(pilih||1,maks));
+  }
+  function sesuaikanHari(){
+    var y=parseInt(iy.value,10), m=+sm.value, cur=+sd.value||1;
+    var maks=(y>=YMIN&&y<=YMAX)?hariDlmBulan(y,m):hariDlmBulan(2000,m);
+    if(sd.options.length!==maks)isiHari(maks,cur);
+  }
+  function hitung(){
+    var y=parseInt(iy.value,10), m=+sm.value, d=+sd.value;
+    if(!(y>=YMIN&&y<=YMAX)){
+      res.className='err'; rb.textContent='Isi tahun antara '+YMIN+' dan '+YMAX; rd.textContent=''; return;
+    }
+    var w=weton(y,m,d);
+    res.className=''; rb.textContent=w.hari+' '+w.pasaran; rd.textContent=d+' '+BLN[m]+' '+y;
+  }
+  function pakaiHariIni(){
+    var n=new Date(); iy.value=n.getFullYear(); sm.value=String(n.getMonth());
+    isiHari(hariDlmBulan(n.getFullYear(),n.getMonth()),n.getDate()); hitung();
+  }
+  var opener=null;
+  function buka(){opener=document.activeElement; bd.classList.add('open'); sd.focus()}
+  function tutup(){bd.classList.remove('open'); if(opener&&opener.focus)opener.focus()}
+  isiBulan(); pakaiHariIni();
+  fab.addEventListener('click',buka);
+  $('wtnX').addEventListener('click',tutup);
+  bd.addEventListener('click',function(e){if(e.target===bd)tutup()});
+  document.addEventListener('keydown',function(e){
+    if(!bd.classList.contains('open'))return;
+    if(e.key==='Escape'||e.key==='Esc'){e.preventDefault();tutup()}
+  });
+  sm.addEventListener('change',function(){sesuaikanHari();hitung()});
+  sd.addEventListener('change',hitung);
+  iy.addEventListener('input',function(){sesuaikanHari();hitung()});
+  $('wtnNow').addEventListener('click',pakaiHariIni);
+})();
+</script>
+<!-- ===== END TOMBOL PASARAN JAWA ===== -->
 </body>
 </html>
