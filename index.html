@@ -12306,8 +12306,8 @@ window.addEventListener('load',()=>setTimeout(()=>{ if(!currentRoot) currentRoot
 #wtnHd .dv i{display:block;width:9px;height:9px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#eef1f5 0%,#8b919b 42%,#1a1c20 100%);box-shadow:0 1px 2px rgba(0,0,0,.85),0 0 0 1px #050607}
 #wtnHd .dv i.tg{width:12px;height:12px;background:radial-gradient(circle at 35% 30%,#dbe7c4 0%,#97a781 45%,#2f3d20 100%)}
 #wtnX{position:absolute;right:26px;top:40px;width:32px;height:32px;border-radius:50%;border:1.5px solid #050607;padding:0;cursor:pointer;
-  background:radial-gradient(circle at 35% 28%,#9aa0a9 0%,#4a4e56 48%,#1a1c20 100%);color:#eef1f5;font-size:19px;line-height:1;font-family:Arial,sans-serif;
-  box-shadow:0 2px 3px rgba(0,0,0,.75),0 0 0 2px #2a2d33,inset 0 1px 0 rgba(255,255,255,.5),inset 0 -2px 3px rgba(0,0,0,.6);text-shadow:0 -1px 0 rgba(0,0,0,.8)}
+  background:radial-gradient(circle at 35% 28%,#9aa0a9 0%,#4a4e56 48%,#1a1c20 100%);color:#ffd60a;font-size:21px;font-weight:700;line-height:1;font-family:Arial,sans-serif;
+  box-shadow:0 2px 3px rgba(0,0,0,.75),0 0 0 2px #2a2d33,inset 0 1px 0 rgba(255,255,255,.5),inset 0 -2px 3px rgba(0,0,0,.6);text-shadow:0 -1px 0 rgba(0,0,0,.85),0 0 6px rgba(255,214,10,.55)}
 #wtnX:active{transform:scale(.93);box-shadow:0 1px 1px rgba(0,0,0,.75),0 0 0 2px #2a2d33,inset 0 2px 4px rgba(0,0,0,.7)}
 #wtnX:focus-visible{outline:2px solid #8fc06a;outline-offset:3px}
 .wg{display:grid}
@@ -12351,10 +12351,14 @@ window.addEventListener('load',()=>setTimeout(()=>{ if(!currentRoot) currentRoot
 #wtnRes .rk{font-size:10.5px;font-weight:800;letter-spacing:2.4px;text-transform:uppercase;opacity:.72;text-shadow:1px 1px 0 rgba(255,255,255,.2)}
 #wtnRes .rb{margin:5px 0 4px;font-size:27px;line-height:1.15;font-weight:800;letter-spacing:.5px;text-shadow:1px 1px 0 rgba(255,255,255,.22),-.5px -.5px 0 rgba(0,0,0,.2);word-break:break-word}
 #wtnRes .rd{font-size:14px;font-weight:700;letter-spacing:.4px;opacity:.85}
-#wtnSl{position:absolute;z-index:3;right:-8px;top:-20px;width:42px;height:42px;display:flex;align-items:center;justify-content:center;pointer-events:none;border-radius:50%;
-  color:rgba(255,255,255,.9);font-size:16px;text-shadow:0 -1px 0 rgba(0,0,0,.4);
+#wtnSl{position:absolute;z-index:3;right:-8px;top:-20px;width:42px;height:42px;display:flex;align-items:center;justify-content:center;border-radius:50%;cursor:pointer;text-decoration:none;-webkit-tap-highlight-color:transparent;transition:transform .15s ease;
+  color:#fff;
   background:radial-gradient(circle at 35% 28%,var(--sl,#c25580) 0%,var(--sd,#8a2f55) 100%);
   box-shadow:0 0 0 3px #17191d,0 0 0 4.5px #7b818b,0 4px 6px rgba(0,0,0,.65),inset 0 2px 3px rgba(255,255,255,.4),inset 0 -4px 6px rgba(0,0,0,.4)}
+#wtnSl svg{position:relative;width:20px;height:20px;display:block;filter:drop-shadow(0 1px 1px rgba(0,0,0,.45))}
+#wtnSl:active{transform:scale(.92)}
+#wtnSl:focus-visible{outline:2px solid #ffd60a;outline-offset:4px}
+@media (prefers-reduced-motion:reduce){#wtnSl{transition:none}}
 #wtnSl::before{content:'';position:absolute;left:22%;right:22%;top:5px;height:30%;border-radius:999px;background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,0))}
 #wtnRes.err .lcdIn{padding:15px 10px}
 #wtnRes.err .rb{font-size:14px;color:#6e160c;margin:0;opacity:.95}
@@ -12407,7 +12411,7 @@ window.addEventListener('load',()=>setTimeout(()=>{ if(!currentRoot) currentRoot
           <div><label for="wtnY">Tahun</label><div class="lcd"><input id="wtnY" type="number" inputmode="numeric" enterkeyhint="done" min="1600" max="2200" placeholder="1990"></div></div>
         </div>
         <div id="wtnRes" aria-live="polite">
-          <div id="wtnSl" aria-hidden="true">&#10022;</div>
+          <a id="wtnSl" href="https://ayamkurin000-dot.github.io/alquran4all/" target="_blank" rel="noopener noreferrer" aria-label="Buka Al-Qur'an 4 All" title="Al-Qur'an 4 All"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 21.2l-1.45-1.32C5.4 15.2 2 12.1 2 8.3 2 5.2 4.4 2.8 7.5 2.8c1.74 0 3.41.81 4.5 2.09C13.09 3.61 14.76 2.8 16.5 2.8 19.6 2.8 22 5.2 22 8.3c0 3.8-3.4 6.9-8.55 11.58L12 21.2z"/></svg></a>
           <div class="lcdIn"><div class="rk">Hari lahir</div><div class="rb" id="wtnRb">-</div><div class="rd" id="wtnRd"></div></div>
         </div>
       </div>
