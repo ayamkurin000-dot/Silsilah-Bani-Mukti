@@ -12344,7 +12344,7 @@ window.addEventListener('load',()=>setTimeout(()=>{ if(!currentRoot) currentRoot
     <div class="wg">
       <div><label for="wtnD">Tanggal</label><select id="wtnD"></select></div>
       <div><label for="wtnM">Bulan</label><select id="wtnM"></select></div>
-      <div><label for="wtnY">Tahun</label><input id="wtnY" type="number" inputmode="numeric" min="1600" max="2200" placeholder="1990"></div>
+      <div><label for="wtnY">Tahun</label><input id="wtnY" type="number" inputmode="numeric" enterkeyhint="done" min="1600" max="2200" placeholder="1990"></div>
     </div>
     <div id="wtnRes" class="wcap" aria-live="polite">
       <svg class="wv" viewBox="0 0 84 46" aria-hidden="true" focusable="false">
@@ -12436,7 +12436,12 @@ window.addEventListener('load',()=>setTimeout(()=>{ if(!currentRoot) currentRoot
   });
   sm.addEventListener('change',function(){sesuaikanHari();hitung()});
   sd.addEventListener('change',hitung);
-  iy.addEventListener('input',function(){sesuaikanHari();hitung()});
+  iy.addEventListener('input',function(){
+    sesuaikanHari();hitung();
+    /* tahun sudah 4 digit -> keyboard otomatis menutup supaya hasil terlihat penuh */
+    if(/^\d{4}$/.test(String(iy.value).trim()))iy.blur();
+  });
+  iy.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();iy.blur()}});
   $('wtnNow').addEventListener('click',pakaiHariIni);
   window.addEventListener('resize',posisi); window.addEventListener('orientationchange',posisi); window.addEventListener('load',posisi);
   document.addEventListener('visibilitychange',function(){if(!document.hidden){segarIkon();posisi()}});
