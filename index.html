@@ -12307,7 +12307,6 @@ window.addEventListener('load',()=>setTimeout(()=>{ if(!currentRoot) currentRoot
 #wtnRes.err{background:linear-gradient(180deg,#fee2e2,#fecaca) !important}
 #wtnRes.err .rb{font-size:15px;color:#b91c1c;margin:0}
 #wtnRes.err .rk,#wtnRes.err .rd,#wtnRes.err .wv{display:none}
-#wtnNow{margin:10px auto 0;display:block;border:none;background:none;color:#15803d;font-size:12px;font-weight:700;cursor:pointer;text-decoration:underline;padding:4px 8px}
 </style>
 
 <button type="button" id="wtnFab" aria-label="Cari hari dan pasaran Jawa dari tanggal lahir" title="Pasaran hari Jawa">
@@ -12360,7 +12359,6 @@ window.addEventListener('load',()=>setTimeout(()=>{ if(!currentRoot) currentRoot
       </svg>
       <div class="rk">Hari lahir</div><div class="rb" id="wtnRb">-</div><div class="rd" id="wtnRd"></div>
     </div>
-    <button type="button" id="wtnNow">Pakai tanggal hari ini</button>
   </div>
 </div>
 <script>
@@ -12425,7 +12423,7 @@ window.addEventListener('load',()=>setTimeout(()=>{ if(!currentRoot) currentRoot
   }
   var opener=null;
   function buka(){opener=document.activeElement; pakaiHariIni(); bd.classList.add('open'); sd.focus()}
-  function tutup(){bd.classList.remove('open'); if(opener&&opener.focus)opener.focus()}
+  function tutup(){bd.classList.remove('open'); pakaiHariIni(); if(opener&&opener.focus)opener.focus()}
   isiBulan(); pakaiHariIni(); segarIkon(); posisi();
   fab.addEventListener('click',buka);
   $('wtnX').addEventListener('click',tutup);
@@ -12442,7 +12440,6 @@ window.addEventListener('load',()=>setTimeout(()=>{ if(!currentRoot) currentRoot
     if(/^\d{4}$/.test(String(iy.value).trim()))iy.blur();
   });
   iy.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();iy.blur()}});
-  $('wtnNow').addEventListener('click',pakaiHariIni);
   window.addEventListener('resize',posisi); window.addEventListener('orientationchange',posisi); window.addEventListener('load',posisi);
   document.addEventListener('visibilitychange',function(){if(!document.hidden){segarIkon();posisi()}});
   if(window.ResizeObserver&&$('header'))new ResizeObserver(posisi).observe($('header'));
